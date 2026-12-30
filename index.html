@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<title>Goki — Play Arcade Games</title>
+<style>
+:root{color-scheme:dark;--bg:#17152b;--panel:#24213d;--panel2:#302b4d;--ink:#faf8ff;--muted:#b6b0ce;--yellow:#ffcf48;--purple:#aa8bff;--line:#3d375a;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}button{border:0}button:disabled{opacity:.5;cursor:default} .shell{max-width:1440px;margin:auto;padding:0 5%}header{border-bottom:1px solid var(--line);background:#1c1932}.top{height:82px;display:flex;align-items:center;gap:30px}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:36px;font-weight:1000;letter-spacing:-3px;text-decoration:none;line-height:1}.logo{width:44px;height:44px;border-radius:15px;background:var(--yellow);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 4px 0 #d79727}.logo svg{width:31px;height:31px}.nav{display:flex;gap:7px;margin-left:16px}.nav button,.chip{background:transparent;color:var(--muted);font-weight:750;border-radius:12px;padding:10px 16px}.nav button.active,.chip.active{background:var(--panel2);color:var(--ink)}.search{margin-left:auto;position:relative;width:min(330px,36vw)}.search svg{position:absolute;left:15px;top:14px;width:21px;height:21px;stroke:var(--muted)}.search input{width:100%;height:49px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 15px 0 45px}.hero{margin-top:30px;position:relative;overflow:hidden;border-radius:28px;background:#30225e;min-height:300px;display:flex;align-items:center;isolation:isolate;border:1px solid #594581}.hero-art{position:absolute;right:0;top:0;height:100%;width:59%;z-index:-1}.hero-art svg{width:100%;height:100%;display:block;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#30225e 0%,#30225e 35%,transparent 57%);pointer-events:none}.hero-copy{padding:36px 40px;width:55%}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}.eyebrow:before{content:"";width:9px;height:9px;background:var(--yellow);border-radius:50%;box-shadow:0 0 14px #ffcf4880}.hero h1{font-size:clamp(38px,5.3vw,78px);letter-spacing:-.065em;line-height:.98;margin:12px 0}.hero p{color:#d6c9ef;font-size:clamp(14px,1.5vw,19px);line-height:1.5;margin:0 0 23px;max-width:430px}.play{background:var(--yellow);color:#241937;border-radius:15px;padding:14px 24px;font-weight:950;box-shadow:0 5px 0 #cc9124;display:inline-flex;align-items:center;gap:10px}.play:hover{background:#ffdf76}.triangle{width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid currentColor}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:35px 0 15px}.section-head h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.055em;margin:0}.count{font-size:13px;font-weight:800;color:var(--muted)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{border:1px solid var(--line);border-radius:999px;padding:9px 17px;font-size:14px}.chip.active{background:var(--purple);border-color:var(--purple);color:#201436}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative;transition:transform .18s,border-color .18s;min-width:0}.card:hover{transform:translateY(-4px);border-color:var(--purple)}.card-main{padding:0;background:none;text-align:left;display:block;width:100%}.thumb{aspect-ratio:1.55;overflow:hidden;background:#302a4c}.thumb svg{width:100%;height:100%;display:block}.card-info{padding:16px 17px 19px}.card h3{margin:0 0 5px;font-size:22px;letter-spacing:-.04em}.tag{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}.fav{position:absolute;right:10px;top:10px;background:#17152bd9;border:1px solid #ffffff30;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}.fav svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2}.fav[aria-pressed="true"] svg{fill:#ff6b9c;stroke:#ff6b9c}.empty{padding:35px;text-align:center;background:var(--panel);border-radius:20px;color:var(--muted)}footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}dialog{width:min(960px,96vw);max-height:96vh;padding:20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:24px;overflow:auto}dialog::backdrop{background:#0b0919d9;backdrop-filter:blur(5px)}.modal-head,.game-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.modal-head h2{margin:0;font-size:28px;letter-spacing:-.04em}.icon-btn,.small-btn{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:800}.stage{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;background:#141329;line-height:0;touch-action:none}.stage canvas{display:block;width:100%;height:auto;touch-action:none}.overlay{position:absolute;inset:0;background:#15122ab8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;line-height:1.4;text-align:center;padding:12px}.overlay[hidden]{display:none}.overlay h3{font-size:clamp(22px,4vw,40px);margin:0}.overlay p{margin:0;color:#ddd5f3}.game-bar{margin-top:14px;flex-wrap:wrap}.score{font-weight:900;color:var(--yellow)}.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:10px 0 0}.touch-controls{display:flex;gap:8px;justify-content:center;margin-top:12px}.touch-controls button{background:var(--panel2);border:1px solid var(--line);border-radius:13px;min-width:50px;padding:10px 15px;font-weight:900;touch-action:none;user-select:none}.touch-controls button.pressed{background:var(--purple);color:#19152c}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{gap:12px}.nav{margin-left:0}.nav button{padding:9px 10px}.hero-copy{padding:28px;width:60%}.hero-art{width:58%}}
+@media(max-width:560px){.shell{padding:0 4%}.top{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0;gap:10px}.brand{font-size:29px}.logo{width:36px;height:36px;border-radius:12px}.nav{margin-left:auto}.search{width:100%;margin:0}.hero{min-height:360px;align-items:flex-end;margin-top:16px}.hero-art{width:100%;height:62%;top:0}.hero:after{background:linear-gradient(0deg,#30225e 0%,#30225e 31%,transparent 65%)}.hero-copy{width:100%;padding:20px}.hero h1{font-size:42px;margin:8px 0}.hero p{margin-bottom:13px;font-size:14px}.section-head{margin-top:24px}.grid{gap:10px}.card-info{padding:12px}.card h3{font-size:17px}.fav{width:30px;height:30px;top:6px;right:6px}.fav svg{width:16px}.chip{padding:7px 12px}.thumb{aspect-ratio:1.35}dialog{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+<a class="brand" href="#" id="brand" aria-label="Goki home"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10 Q16 5 24 10 L28 22 Q28 27 23 25 L19 21 H13 L9 25 Q4 27 4 22Z" fill="#29203e"/><path d="M10 13v7m-3-3.5h6" stroke="#ffcf48" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="14" r="2" fill="#ffcf48"/><circle cx="24" cy="18" r="2" fill="#ffcf48"/></svg></span>Goki</a>
+<nav class="nav" aria-label="Main navigation"><button id="homeNav" class="active">Games</button><button id="favNav">Favorites</button></nav>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="Search games..." aria-label="Search games"></label>
+</div></header>
+<main class="shell">
+<section class="hero" id="hero"><div class="hero-art" id="heroArt" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow">Featured game</span><h1>Star Dash</h1><p>Race across a neon planet, jump over obstacles and collect stars.</p><button class="play" id="featured"><span class="triangle"></span>Play now</button></div></section>
+<div class="section-head"><h2 id="sectionTitle">Game arcade</h2><span class="count" id="count"></span></div>
+<div class="chips" id="chips" aria-label="Game categories"></div>
+<div class="grid" id="grid"></div><div class="empty" id="empty" hidden>No games found. Try another search or category.</div>
+<footer><strong>Goki Arcade</strong><span>Original browser games · Play for free</span></footer>
+</main>
+<dialog id="player" aria-labelledby="gameTitle"><div class="modal-head"><h2 id="gameTitle">Game</h2><button class="icon-btn" id="closeGame" aria-label="Close game">✕</button></div>
+<div class="stage" id="stage"><canvas id="canvas" width="800" height="420" aria-label="Game playing area"></canvas><div class="overlay" id="overlay"><h3 id="overlayTitle">Ready?</h3><p id="overlayText"></p><button class="play" id="startGame"><span class="triangle"></span>Start game</button></div></div>
+<div class="game-bar"><span class="score" id="score">Score 0</span><div><button class="small-btn" id="pauseGame">Pause</button> <button class="small-btn" id="restartGame">Restart</button></div></div>
+<p class="hint" id="hint"></p><div class="touch-controls" id="touchControls"></div></dialog>
+<script>
+'use strict';
+// Original artwork is drawn as inline SVG. No external files are needed.
+const $=id=>document.getElementById(id);
+const games=[
+ {id:'dash',name:'Star Dash',category:'Arcade',hint:'Space / ↑ / tap to jump. Avoid the spikes and collect stars.',controls:[['jump','Jump']]},
+ {id:'bricks',name:'Neon Breaker',category:'Arcade',hint:'Move the paddle with ← →, your mouse or your finger. Break every brick.',controls:[['left','←'],['right','→']]},
+ {id:'snake',name:'Pixel Snake',category:'Classic',hint:'Use arrow keys or the direction buttons to guide the snake to food.',controls:[['up','↑'],['left','←'],['down','↓'],['right','→']]},
+ {id:'stack',name:'Sky Stack',category:'Puzzle',hint:'Press Space or tap to drop each moving block. Line it up with the block below.',controls:[['drop','Drop']]}
+];
+function art(id,uid){
+ const bg={dash:['#34216c','#e868a8'],bricks:['#16265c','#582d84'],snake:['#103e44','#137d66'],stack:['#2464a4','#9ad4de']}[id];
+ const start=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${uid}" x2="0.8" y2="1"><stop stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#${uid})"/>`;
+ const stars=Array.from({length:28},(_,i)=>`<circle cx="${(i*71+17)%400}" cy="${(i*43+9)%170}" r="${i%4===0?2.4:1.2}" fill="#fff" opacity="${.25+(i%4)*.15}"/>`).join('');
+ let body='';
+ if(id==='dash') body=`${stars}<circle cx="305" cy="71" r="46" fill="#ffb97f"/><path d="M260 72h90 M264 86h81 M271 100h66" stroke="#e96e99" stroke-width="5"/><path d="M0 165 60 101 100 145 170 80 230 156 300 112 400 163V250H0Z" fill="#643b89"/><path d="M0 185 70 146 134 180 211 126 290 180 360 143 400 170V250H0Z" fill="#45316d"/><path d="M0 197H400V250H0Z" fill="#261e50"/><path d="M0 199H400" stroke="#ff74bc" stroke-width="6"/><path d="M36 212h43m35 14h42m70-13h37m68 17h50" stroke="#8551a2" stroke-width="4"/><g transform="translate(115 126) rotate(-8)"><path d="M-17 38h18l-9 11h-20z" fill="#ff9b70"/><path d="M5 0h39l13 15v25H0V12z" fill="#ffce49"/><path d="M12 4h28l10 13H12z" fill="#91ebff"/><path d="M3 28h45" stroke="#e99526" stroke-width="5"/><circle cx="11" cy="41" r="8" fill="#312751"/><circle cx="43" cy="41" r="8" fill="#312751"/></g><path d="m296 193 13-29 13 29m0 0 13-29 13 29" fill="#ff78b8"/>`;
+ if(id==='bricks') body=`${stars}${Array.from({length:15},(_,i)=>`<rect x="${32+(i%5)*69}" y="${25+Math.floor(i/5)*27}" width="62" height="21" rx="5" fill="${['#ff668e','#ffbc4f','#8d78ff'][Math.floor(i/5)]}"/><path d="M${39+(i%5)*69} ${30+Math.floor(i/5)*27}h43" stroke="#fff" opacity=".35" stroke-width="3"/>`).join('')}<path d="M208 142 174 185" stroke="#a9e8ff" stroke-width="6" opacity=".5"/><circle cx="208" cy="141" r="11" fill="#fff1ad"/><rect x="132" y="202" width="137" height="15" rx="8" fill="#68e5f2"/><path d="M0 239h400" stroke="#7957b0" stroke-width="3"/>`;
+ if(id==='snake') body=`<g opacity=".16" stroke="#a6ffe3">${Array.from({length:20},(_,i)=>`<path d="M${i*22} 0v250"/>`).join('')}${Array.from({length:12},(_,i)=>`<path d="M0 ${i*22}h400"/>`).join('')}</g><path d="M57 176h115q20 0 20-20v-39q0-18 20-18h41" fill="none" stroke="#0c5140" stroke-width="45" stroke-linecap="round"/><path d="M57 168h115q20 0 20-20v-39q0-18 20-18h41" fill="none" stroke="#67e785" stroke-width="37" stroke-linecap="round"/><rect x="234" y="65" width="48" height="46" rx="13" fill="#9afa90"/><circle cx="263" cy="79" r="5" fill="#173b36"/><circle cx="275" cy="79" r="5" fill="#173b36"/><circle cx="324" cy="147" r="16" fill="#ff6e8e"/><path d="M324 132q0-13 13-15" stroke="#afff95" stroke-width="5" fill="none"/>`;
+ if(id==='stack') body=`${stars}<g>${[0,1,2,3].map((n)=>{let y=210-n*29,x=90+n*13,w=210-n*26;return `<path d="M${x} ${y}l${w} 0 20 -12 -${w} 0z" fill="${['#ffdb65','#ff8c91','#b5a0ff','#6ff0cf'][n]}"/><path d="M${x} ${y}h${w}v24H${x}z" fill="${['#e69a33','#ed627a','#8065d9','#32bba7'][n]}"/><path d="M${x+w} ${y}l20 -12v24l-20 12z" fill="#4c479b"/>`}).join('')}<path d="M150 69h107l19-12H169z" fill="#ffe88d"/><path d="M150 69h107v21H150z" fill="#f6a646"/></g>`;
+ return start+body+'</svg>';
+}
+$('heroArt').innerHTML=art('dash','heroGradient');
+let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('goki-favorites')||'[]').filter(id=>games.some(g=>g.id===id)))}catch(e){}
+function saveFav(){try{localStorage.setItem('goki-favorites',JSON.stringify([...favorites]))}catch(e){}}
+let category='All',view='games';
+function render(){
+ const cats=['All','Arcade','Classic','Puzzle'];
+ $('chips').replaceChildren();cats.forEach(c=>{let b=document.createElement('button');b.className='chip'+(category===c?' active':'');b.textContent=c;b.setAttribute('aria-pressed',String(category===c));b.onclick=()=>{category=c;render()};$('chips').append(b)});
+ let q=$('search').value.trim().toLowerCase();let list=games.filter(g=>(view!=='favorites'||favorites.has(g.id))&&(category==='All'||g.category===category)&&(`${g.name} ${g.category}`.toLowerCase().includes(q)));
+ $('grid').replaceChildren();list.forEach(g=>{let card=document.createElement('article');card.className='card';card.innerHTML=`<button class="card-main" aria-label="Play ${g.name}"><div class="thumb">${art(g.id,'card-'+g.id)}</div><div class="card-info"><h3>${g.name}</h3><span class="tag">${g.category}</span></div></button><button class="fav" aria-label="Favorite ${g.name}" aria-pressed="${favorites.has(g.id)}"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 7.2 6 0 12 6.5 18 0 26 7.2 20.2 13Z"/></svg></button>`;card.querySelector('.card-main').onclick=()=>openGame(g.id);card.querySelector('.fav').onclick=()=>{favorites.has(g.id)?favorites.delete(g.id):favorites.add(g.id);saveFav();render()};$('grid').append(card)});
+ $('count').textContent=`${list.length} game${list.length===1?'':'s'}`;$('empty').hidden=list.length>0;$('sectionTitle').textContent=view==='favorites'?'Your favorites':'Game arcade';$('hero').hidden=view==='favorites'||!!q||category!=='All';$('homeNav').classList.toggle('active',view==='games');$('favNav').classList.toggle('active',view==='favorites');
+}
+function navigate(v){view=v;category='All';$('search').value='';render()}
+$('homeNav').onclick=()=>navigate('games');$('favNav').onclick=()=>navigate('favorites');$('brand').onclick=e=>{e.preventDefault();navigate('games');window.scrollTo({top:0,behavior:'smooth'})};$('search').oninput=render;$('featured').onclick=()=>openGame('dash');
+// Shared game loop and controls.
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),player=$('player');
+let current=null,state=null,running=false,paused=false,last=0,frame=0,keys=new Set(),score=0,ended=false;
+const W=800,H=420;
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function circle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function text(s,x,y,size=18,c='#fff'){ctx.fillStyle=c;ctx.font=`bold ${size}px system-ui`;ctx.fillText(s,x,y)}
+function star(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,d=i%2?r*.46:r;ctx.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}ctx.closePath();ctx.fill()}
+function setScore(n){score=n;$('score').textContent=`Score ${n}`}
+function backdrop(a,b){let gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,a);gr.addColorStop(1,b);ctx.fillStyle=gr;ctx.fillRect(0,0,W,H)}
+function finish(title,msg){running=false;ended=true;showOverlay(title,msg,'Play again')}
+function showOverlay(title,msg,label){$('overlayTitle').textContent=title;$('overlayText').textContent=msg;$('startGame').textContent=label;$('overlay').hidden=false}
+function init(){setScore(0);ended=false;paused=false;keys.clear();$('pauseGame').textContent='Pause';
+ if(current==='dash')state={y:0,vy:0,ground:334,obstacles:[],stars:[],spawn:1.3,starTime:.6,dist:0,speed:255};
+ if(current==='bricks')state={p:400,x:400,y:345,vx:185,vy:-230,bricks:Array.from({length:40},(_,i)=>({x:40+(i%10)*72,y:35+Math.floor(i/10)*27,live:true})),lives:3};
+ if(current==='snake'){state={body:[{x:10,y:7},{x:9,y:7},{x:8,y:7}],dir:{x:1,y:0},next:{x:1,y:0},food:{x:15,y:7},timer:0,turn:false};}
+ if(current==='stack')state={blocks:[{x:275,w:250}],x:0,w:250,dir:1,speed:210};
+ draw();
+}
+function openGame(id){current=id;let g=games.find(x=>x.id===id);$('gameTitle').textContent=g.name;$('hint').textContent=g.hint;$('touchControls').replaceChildren();g.controls.forEach(([action,label])=>{let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',action);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('pressed');input(action,true)};b.onpointerup=b.onpointercancel=()=>{b.classList.remove('pressed');input(action,false)};$('touchControls').append(b)});running=false;init();showOverlay('Ready?',g.hint,'Start game');player.showModal()}
+function start(){if(ended)init();running=true;paused=false;last=0;$('overlay').hidden=true;$('pauseGame').textContent='Pause';cancelAnimationFrame(frame);frame=requestAnimationFrame(loop)}
+function close(){running=false;cancelAnimationFrame(frame);keys.clear();player.close();current=null}
+$('closeGame').onclick=close;player.addEventListener('cancel',e=>{e.preventDefault();close()});$('startGame').onclick=start;
+$('restartGame').onclick=()=>{init();start()};$('pauseGame').onclick=()=>{if(ended)return;if(running){running=false;paused=true;showOverlay('Paused','Your game is paused.','Resume');$('pauseGame').textContent='Resume'}else if(paused)start()};
+function loop(t){if(!running)return;let dt=last?Math.min((t-last)/1000,.035):0;last=t;update(dt);draw();if(running)frame=requestAnimationFrame(loop)}
+function input(a,down){if(!down){keys.delete(a);return}if(!running)return;keys.add(a);if(current==='dash'&&a==='jump'&&state.y===0)state.vy=590;if(current==='stack'&&a==='drop')dropBlock();if(current==='snake'){let dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};let d=dirs[a];if(d&&!state.turn&&d.x!==-state.dir.x&&d.y!==-state.dir.y){state.next=d;state.turn=true}}}
+const keyMap={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',' ':'space'};
+document.addEventListener('keydown',e=>{if(!player.open)return;let a=keyMap[e.key];if(!a)return;e.preventDefault();if(e.repeat)return;if(a==='space')a=current==='stack'?'drop':'jump';else if(current==='dash'&&a==='up')a='jump';input(a,true)});
+document.addEventListener('keyup',e=>{let a=keyMap[e.key];if(a)keys.delete(a);keys.delete('jump');keys.delete('drop')});
+window.addEventListener('blur',()=>{keys.clear();if(running&&player.open)$('pauseGame').click()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&player.open)$('pauseGame').click()});
+function point(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function paddle(e){if(current==='bricks'&&running)state.p=Math.max(55,Math.min(W-55,point(e).x))}
+canvas.addEventListener('pointermove',paddle);canvas.addEventListener('pointerdown',e=>{if(!running)return;canvas.setPointerCapture(e.pointerId);if(current==='dash')input('jump',true);if(current==='stack')input('drop',true);if(current==='bricks')paddle(e)});
+function update(dt){
+ if(current==='dash'){
+  let s=state;s.dist+=dt*s.speed;s.speed=Math.min(410,255+s.dist/90);setScore(Math.floor(s.dist/20));
+  if(s.vy!==0||s.y>0){s.y+=s.vy*dt;s.vy-=1500*dt;if(s.y<=0){s.y=0;s.vy=0}}
+  s.spawn-=dt;if(s.spawn<=0){s.obstacles.push({x:820,w:28+Math.random()*22,h:28+Math.random()*17});s.spawn=1.05+Math.random()*.65}
+  s.starTime-=dt;if(s.starTime<=0){s.stars.push({x:820,y:195+Math.random()*75});s.starTime=.85+Math.random()*.7}
+  for(let o of s.obstacles){o.x-=s.speed*dt;if(o.x<132&&o.x+o.w>92&&s.y<o.h-5){finish('Game over',`Score ${score}`);return}}
+  for(let o of s.stars){o.x-=s.speed*dt;if(o.x>82&&o.x<145&&Math.abs((s.ground-22-s.y)-o.y)<32){o.taken=true;s.dist+=200;setScore(Math.floor(s.dist/20))}}
+  s.obstacles=s.obstacles.filter(o=>o.x+o.w>0);s.stars=s.stars.filter(o=>o.x>0&&!o.taken);
+ }
+ if(current==='bricks'){
+  let s=state;s.p=Math.max(55,Math.min(745,s.p+((keys.has('right')?1:0)-(keys.has('left')?1:0))*480*dt));
+  // Small substeps keep the ball from passing through thin bricks.
+  let steps=Math.max(1,Math.ceil(dt*100));for(let i=0;i<steps;i++){let d=dt/steps,oldY=s.y;s.x+=s.vx*d;s.y+=s.vy*d;
+   if(s.x<8||s.x>792){s.x=Math.max(8,Math.min(792,s.x));s.vx*=-1}if(s.y<8){s.y=8;s.vy=Math.abs(s.vy)}
+   if(s.vy>0&&oldY<=373&&s.y>=373&&Math.abs(s.x-s.p)<62){s.y=372;s.vx=(s.x-s.p)/60*260;s.vy=-Math.sqrt(Math.max(180**2,310**2-s.vx**2))}
+   for(let b of s.bricks){if(b.live&&s.x+8>b.x&&s.x-8<b.x+66&&s.y+8>b.y&&s.y-8<b.y+22){b.live=false;s.vy*=-1;setScore(score+10);break}}
+   if(s.y>430){s.lives--;if(!s.lives){finish('Game over',`Score ${score}`);return}s.x=s.p;s.y=345;s.vx=170;s.vy=-240;break}
+  }
+  if(s.bricks.every(b=>!b.live)){finish('You win!',`Score ${score}`)}
+ }
+ if(current==='snake'){
+  let s=state;s.timer+=dt;if(s.timer>=.14){s.timer=0;s.dir=s.next;s.turn=false;let h={x:s.body[0].x+s.dir.x,y:s.body[0].y+s.dir.y};let eat=h.x===s.food.x&&h.y===s.food.y;
+   if(h.x<0||h.x>=20||h.y<0||h.y>=10||s.body.slice(0,eat?undefined:-1).some(p=>p.x===h.x&&p.y===h.y)){finish('Game over',`Score ${score}`);return}
+   s.body.unshift(h);if(eat){setScore(score+10);let free=[];for(let y=0;y<10;y++)for(let x=0;x<20;x++)if(!s.body.some(p=>p.x===x&&p.y===y))free.push({x,y});if(!free.length){finish('You win!',`Score ${score}`);return}s.food=free[Math.floor(Math.random()*free.length)]}else s.body.pop();
+  }
+ }
+ if(current==='stack'){let s=state;s.x+=s.dir*s.speed*dt;if(s.x<0){s.x=0;s.dir=1}if(s.x+s.w>W){s.x=W-s.w;s.dir=-1}}
+}
+function dropBlock(){let s=state,prev=s.blocks[s.blocks.length-1],left=Math.max(s.x,prev.x),right=Math.min(s.x+s.w,prev.x+prev.w);if(right<=left){finish('Game over',`Score ${score}`);return}s.blocks.push({x:left,w:right-left});setScore(s.blocks.length-1);if(s.blocks.length>=30){finish('You win!',`Score ${score}`);return}s.w=right-left;s.x=s.dir===1?0:W-s.w;s.speed=Math.min(440,s.speed+12)}
+function draw(){if(!state)return;
+ if(current==='dash'){let s=state;backdrop('#27215c','#a64d94');for(let i=0;i<38;i++)circle((i*97-s.dist*.06%W+W)%W,(i*47)%250, i%3+1,'#c4a9ef');circle(660,70,42,'#ffaf83');ctx.fillStyle='#583b83';ctx.beginPath();ctx.moveTo(0,310);for(let x=0;x<=W;x+=40)ctx.lineTo(x,230+Math.sin((x+s.dist*.15)/85)*38);ctx.lineTo(W,350);ctx.lineTo(0,350);ctx.fill();rect(0,s.ground,W,H-s.ground,'#28204e');rect(0,s.ground,W,5,'#ff7bb6');for(let x=-(s.dist%70);x<W;x+=70)rect(x,360,34,4,'#78549b');
+  let y=s.ground-43-s.y;rect(90,y,43,34,'#ffcf48');rect(98,y+4,29,13,'#92e7ff');circle(99,y+35,8,'#211d39');circle(126,y+35,8,'#211d39');for(let o of s.obstacles){ctx.fillStyle='#ff78ad';ctx.beginPath();ctx.moveTo(o.x,s.ground);ctx.lineTo(o.x+o.w/2,s.ground-o.h);ctx.lineTo(o.x+o.w,s.ground);ctx.fill()}for(let o of s.stars)star(o.x,o.y,13,'#ffe075');
+ }
+ if(current==='bricks'){let s=state;backdrop('#172657','#422c73');for(let b of s.bricks)if(b.live){let colors=['#f66d9b','#ffbe56','#8c83ff','#63d7eb'];rect(b.x,b.y,66,22,colors[Math.floor((b.y-35)/27)]);rect(b.x+4,b.y+3,48,3,'#ffffff55')}rect(s.p-55,381,110,12,'#68e5f2');circle(s.x,s.y,8,'#fff1ad');text(`Lives ${s.lives}`,15,411,15,'#d9caff');}
+ if(current==='snake'){let s=state;backdrop('#103f43','#126651');for(let y=0;y<10;y++)for(let x=0;x<20;x++)rect(x*40+1,y*42+1,38,40,(x+y)%2?'#184c49':'#1b554c');for(let i=s.body.length-1;i>=0;i--){let p=s.body[i];rect(p.x*40+3,p.y*42+3,34,36,i===0?'#a3f990':'#62df83')}let h=s.body[0];circle(h.x*40+13,h.y*42+13,3,'#173b36');circle(h.x*40+26,h.y*42+13,3,'#173b36');circle(s.food.x*40+20,s.food.y*42+21,13,'#ff7094');}
+ if(current==='stack'){let s=state;backdrop('#275a9b','#8fcfdc');let visible=10,base=Math.max(0,s.blocks.length-visible),bh=32;for(let i=base;i<s.blocks.length;i++){let b=s.blocks[i],y=H-25-(i-base+1)*bh;rect(b.x,y,b.w,bh-2,`hsl(${(i*37+38)%360} 78% 64%)`);rect(b.x,y,b.w,5,'#ffffff55')}let y=H-25-(s.blocks.length-base+1)*bh;rect(s.x,y,s.w,bh-2,'#ffdb64');rect(s.x,y,s.w,5,'#fff1a5');rect(0,H-25,W,25,'#3b426d');}
+}
+render();
+</script>
+</body>
+</html>
